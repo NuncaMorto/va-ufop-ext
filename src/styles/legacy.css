@@ -1,0 +1,511 @@
+/* ==========================================================================
+   UFOP Legacy Academic Subsystems Redesign (*.ufop.br)
+   Covers JSF / PrimeFaces / Mojarra / JSP apps:
+   - Emissão de Documentos (/emissaoDocumentosDigitais/)
+   - Documentos Digitais Emitidos
+   - Acompanhamento de Ajuste de Matrícula (/AjusteWebAcompanhamento/)
+   - Acompanhamento de Requerimento (/requerimentoAcompanhamento/)
+   Automatically disabled in @media print so official PDFs print untouched!
+   ========================================================================== */
+
+@media screen {
+  :root[data-va-enabled="true"][data-va-mode="legacy"] html,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] body {
+    background-color: var(--va-canvas) !important;
+    background-image: none !important;
+    color: var(--va-ink) !important;
+    font-family: var(--va-font-sans) !important;
+    font-size: 14px !important;
+    margin: 0 !important;
+    padding: 0 0 56px 0 !important;
+    line-height: 1.5 !important;
+    -webkit-font-smoothing: antialiased !important;
+  }
+
+  /* ========================================================================
+     1. JSF #topo Unified Modern Sticky App Bar (estiloTopo.css override)
+     ======================================================================== */
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo.va-legacy-jsf-topo {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 64px !important;
+    margin: 0 0 24px 0 !important;
+    padding: 12px 28px !important;
+    background: color-mix(in srgb, var(--va-surface-1) 90%, transparent) !important;
+    background-image: none !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: none !important;
+    border-bottom: 1px solid var(--va-hairline-strong) !important;
+    box-shadow: var(--va-shadow-sm) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px 16px !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo.va-legacy-jsf-topo * {
+    font-family: var(--va-font-sans) !important;
+    position: static !important;
+    float: none !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo.va-legacy-jsf-topo br,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo.va-legacy-jsf-topo #topoImagem,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo.va-legacy-jsf-topo #topoRodape:empty {
+    display: none !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo.va-legacy-jsf-topo #titulo {
+    order: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+    color: var(--va-highlight) !important;
+    font-size: 0.76rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo.va-legacy-jsf-topo .caminho {
+    order: 2 !important;
+    margin: 0 auto 0 0 !important;
+    padding: 0 0 0 14px !important;
+    border-left: 2px solid var(--va-hairline-strong) !important;
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+    color: var(--va-ink) !important;
+    font-size: 1.04rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.015em !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo.va-legacy-jsf-topo #topoRodape {
+    order: 3 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo.va-legacy-jsf-topo .user {
+    order: 3 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 5px 14px !important;
+    border-radius: var(--va-radius-chip) !important;
+    background: var(--va-surface-2) !important;
+    border: 1px solid var(--va-hairline) !important;
+    color: var(--va-muted) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  /* Collapse the 5 spacer <br> tags UFOP puts right after #topo */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo + br,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo + br + br,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo + br + br + br,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo + br + br + br + br,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #topo + br + br + br + br + br {
+    display: none !important;
+  }
+
+  /* Non-JSF Classic Top Banner (e.g. Documentos Digitais Emitidos static top) */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] .va-legacy-header {
+    background: var(--va-surface-1) !important;
+    color: var(--va-highlight) !important;
+    border-bottom: 1px solid var(--va-hairline) !important;
+    padding: 12px 28px !important;
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] .va-legacy-subbar {
+    background: var(--va-surface-2) !important;
+    color: var(--va-ink) !important;
+    border-bottom: 1px solid var(--va-hairline-strong) !important;
+    box-shadow: var(--va-shadow-sm) !important;
+    padding: 8px 28px !important;
+    margin-bottom: 24px !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] .va-legacy-subbar * {
+    background: transparent !important;
+    color: var(--va-ink) !important;
+  }
+
+  /* JSF Loading Overlay (#aguarde) — keep hidden unless JSF activates it */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #aguarde {
+    background: rgba(15, 10, 12, 0.72) !important;
+    backdrop-filter: blur(4px) !important;
+  }
+
+  /* Help Floating Icon (e.g. Requerimento) */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] a.botaoAjuda {
+    display: inline-flex !important;
+    margin: 0 28px 8px auto !important;
+  }
+
+  /* ========================================================================
+     2. Content Containers, Empty AJAX Tables & Form Field Tables
+     ======================================================================== */
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #conteudo,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] .conteudo {
+    width: min(1180px, calc(100% - 32px)) !important;
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    position: static !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #tabelaResultados,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #tabelaResultados2 {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 16px auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    overflow-x: auto !important;
+  }
+
+  /* Completely hide empty JSF placeholder tables! */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-empty-table {
+    display: none !important;
+  }
+
+  /* Compact Form / Metadata Key-Value Tables (Emissão de Documentos & Aluno/Curso header) */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-form-table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: min(820px, calc(100% - 32px)) !important;
+    margin: 0 auto 10px auto !important;
+    background: var(--va-surface-1) !important;
+    border: 1px solid var(--va-hairline) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--va-shadow-sm) !important;
+    padding: 4px 12px !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #conteudo table.va-legacy-form-table {
+    width: 100% !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-form-table tr,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-form-table td {
+    background: transparent !important;
+    border: none !important;
+    padding: 8px 12px !important;
+    color: var(--va-ink) !important;
+    font-family: var(--va-font-sans) !important;
+    font-size: 0.88rem !important;
+    vertical-align: middle !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-form-table td:empty {
+    padding: 0 !important;
+    width: 0 !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-form-table td.posicaoLabelFormulario1 {
+    width: 210px !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-form-table label,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-form-table .label,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-form-table .rotulo {
+    color: var(--va-muted) !important;
+    font-family: var(--va-font-sans) !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-form-table .rotuloValor {
+    color: var(--va-ink) !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-form-table td.posicaoLabelFrasesInfo,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-form-table td.posicaoLabelFrasesInfo label {
+    color: var(--va-ink) !important;
+    font-weight: 500 !important;
+    font-size: 0.86rem !important;
+    text-align: left !important;
+  }
+
+  /* Action-Buttons Row Table ([Gerar] [Sair]) — clean centered flex row without bulky box */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-actions-table {
+    width: auto !important;
+    margin: 18px auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-actions-table tr,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-actions-table td {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 6px !important;
+    width: auto !important;
+  }
+
+  /* ========================================================================
+     3. Data Grid Tables (Documentos, Ajuste de Matrícula, Requerimentos)
+     Overrides tr.impar (#fff), tr.par (#999), and th > span fixed red blocks!
+     ======================================================================== */
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: min(1180px, calc(100% - 32px)) !important;
+    margin: 18px auto !important;
+    background: var(--va-surface-1) !important;
+    border: 1px solid var(--va-hairline-strong) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--va-shadow-sm) !important;
+    overflow: hidden !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] #tabelaResultados table.va-legacy-data-table {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Strip legacy backgrounds/images from all inner table elements */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table thead,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tbody,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tr,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table th,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table td {
+    background-image: none !important;
+  }
+
+  /* Header Row & Header Spans (kills red boxes & fixed pixel widths inside <th>) */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table thead tr,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tr.va-legacy-thead,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table th,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tr.va-legacy-thead td {
+    background-color: var(--va-surface-2) !important;
+    color: var(--va-highlight) !important;
+    font-family: var(--va-font-sans) !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    padding: 13px 14px !important;
+    border: none !important;
+    border-bottom: 1px solid var(--va-hairline-strong) !important;
+    white-space: nowrap !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table th span,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tr.va-legacy-thead td span {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: inherit !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    display: inline !important;
+  }
+
+  /* Body Rows (tr.impar / tr.par explicit override!) */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tbody tr,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tr.impar {
+    background-color: var(--va-surface-1) !important;
+    color: var(--va-ink) !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tbody tr:not(.va-legacy-thead):nth-child(even),
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tr.par {
+    background-color: color-mix(in srgb, var(--va-surface-2) 48%, var(--va-surface-1)) !important;
+    color: var(--va-ink) !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tbody tr:not(.va-legacy-thead):hover,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tr.impar:hover,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tr.par:hover {
+    background-color: var(--va-surface-2) !important;
+  }
+
+  /* Body Cells & Inner Spans */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tbody td:not(.va-legacy-thead td),
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tr:not(.va-legacy-thead) td {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--va-ink) !important;
+    font-family: var(--va-font-sans) !important;
+    font-size: 0.86rem !important;
+    font-variant-numeric: tabular-nums !important;
+    padding: 11px 14px !important;
+    border: none !important;
+    border-bottom: 1px solid var(--va-hairline) !important;
+    vertical-align: middle !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tr:not(.va-legacy-thead) td span,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tr:not(.va-legacy-thead) td center,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tr:not(.va-legacy-thead) td font {
+    background: transparent !important;
+    color: inherit !important;
+    width: auto !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+
+  /* Semantic Status Text Highlighting (DEFERIDO vs INDEFERIDO / FALTA VAGA) */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table td[data-va-status="ok"] {
+    color: var(--va-success-fg) !important;
+    font-weight: 700 !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table td[data-va-status="err"] {
+    color: var(--va-danger-fg) !important;
+    font-weight: 700 !important;
+  }
+
+  /* ========================================================================
+     4. Links, Form Inputs, Selects & Buttons
+     ======================================================================== */
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] a {
+    color: var(--va-highlight) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: opacity 0.14s ease !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] a:hover {
+    text-decoration: underline !important;
+    opacity: 0.88 !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table td a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 4px 10px !important;
+    border-radius: 8px !important;
+    background: color-mix(in srgb, var(--va-primary) 13%, transparent) !important;
+    color: var(--va-highlight) !important;
+    font-weight: 700 !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] table.va-legacy-data-table td a:hover {
+    background: color-mix(in srgb, var(--va-primary) 24%, transparent) !important;
+    text-decoration: none !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] select,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="text"],
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="password"],
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="number"],
+  :root[data-va-enabled="true"][data-va-mode="legacy"] textarea {
+    font-family: var(--va-font-sans) !important;
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    background: var(--va-surface-2) !important;
+    color: var(--va-ink) !important;
+    border: 1.5px solid var(--va-hairline-strong) !important;
+    border-radius: 12px !important;
+    min-height: 38px !important;
+    padding: 6px 12px !important;
+    max-width: 100% !important;
+    outline: none !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input:disabled,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] select:disabled {
+    opacity: 0.72 !important;
+    cursor: not-allowed !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] select:focus,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="text"]:focus,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="password"]:focus,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] textarea:focus {
+    background: var(--va-surface-1) !important;
+    border-color: var(--va-primary) !important;
+    box-shadow: var(--va-focus-ring) !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] button,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="button"],
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="submit"],
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="reset"],
+  :root[data-va-enabled="true"][data-va-mode="legacy"] .va-legacy-btn {
+    font-family: var(--va-font-sans) !important;
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    min-height: 42px !important;
+    min-width: 112px !important;
+    padding: 8px 24px !important;
+    border-radius: 14px !important;
+    border: none !important;
+    background: var(--va-primary) !important;
+    background-image: none !important;
+    color: var(--va-on-primary) !important;
+    cursor: pointer !important;
+    box-shadow: var(--va-shadow-sm) !important;
+    transition: background-color 0.15s ease, transform 0.12s ease !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] button:hover,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="button"]:hover,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="submit"]:hover,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] .va-legacy-btn:hover {
+    background: var(--va-primary-hover) !important;
+    transform: translateY(-1px) !important;
+  }
+
+  /* Secondary look for "Sair" / "Voltar" when paired next to primary "Gerar" */
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="submit"][value="Sair"],
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="button"][value="Sair"],
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="submit"][value="Voltar"] {
+    background: var(--va-surface-2) !important;
+    color: var(--va-ink) !important;
+    border: 1px solid var(--va-hairline-strong) !important;
+  }
+
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="submit"][value="Sair"]:hover,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="button"][value="Sair"]:hover,
+  :root[data-va-enabled="true"][data-va-mode="legacy"] input[type="submit"][value="Voltar"]:hover {
+    background: var(--va-surface-3) !important;
+    border-color: var(--va-highlight) !important;
+    color: var(--va-highlight) !important;
+  }
+}

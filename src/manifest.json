@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Vida Acadêmica · Extensão Web",
+  "short_name": "VA Web Ext",
+  "version": "1.2.0",
+  "description": "Redesign moderno com as 9 paletas tonais e Modo Claro/Escuro do Vida Acadêmica para os portais acadêmicos web da UFOP.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Vida Acadêmica · Extensão Web",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.ufop.br/*", "*://*.ufop.edu.br/*"],
+      "js": ["shared/storage.js", "content/boot.js"],
+      "css": [
+        "styles/tokens.css",
+        "styles/minhaufop-login.css",
+        "styles/minhaufop-dashboard.css",
+        "styles/ru-tickets.css",
+        "styles/components.css",
+        "styles/legacy.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.ufop.br/*", "*://*.ufop.edu.br/*"],
+      "js": [
+        "content/title-case.js",
+        "content/command-palette.js",
+        "content/minhaufop-enhancer.js",
+        "content/legacy-enhancer.js",
+        "content/index.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/fonts/*.ttf",
+        "assets/icons/*.svg",
+        "assets/icons/*.png"
+      ],
+      "matches": ["*://*.ufop.br/*", "*://*.ufop.edu.br/*"]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "minhaufop-theme@vidaacademica.ufop",
+      "strict_min_version": "128.0"
+    }
+  }
+}

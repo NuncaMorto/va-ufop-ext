@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR" data-accent="RED">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vida Acadêmica · Extensão Web</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="popup-header">
+      <div class="brand">
+        <img src="../assets/icons/brand-icon.svg" alt="" width="36" height="36" class="brand-logo" />
+        <div class="brand-copy">
+          <h1 class="brand-title">Vida Acadêmica</h1>
+          <p class="brand-sub">Extensão Web · UFOP</p>
+        </div>
+      </div>
+
+      <label class="switch" title="Ativar ou desativar o redesign">
+        <input type="checkbox" id="toggle-enabled" checked aria-label="Ativar extensão" />
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+      </label>
+    </header>
+
+    <section class="card" id="controls-card">
+      <div class="field-group">
+        <span class="field-label">Aparência</span>
+        <div class="segmented" role="radiogroup" aria-label="Modo de cor">
+          <button type="button" class="seg-btn" data-theme-opt="light" role="radio" aria-checked="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span>Claro</span>
+          </button>
+
+          <button type="button" class="seg-btn" data-theme-opt="dark" role="radio" aria-checked="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span>Escuro</span>
+          </button>
+
+          <button type="button" class="seg-btn" data-theme-opt="system" role="radio" aria-checked="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <path d="M8 21h8M12 17v4"></path>
+            </svg>
+            <span>Sistema</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Paleta tonal</span>
+        <div class="accent-select" id="accent-select">
+          <button
+            type="button"
+            class="accent-trigger"
+            id="accent-trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="accent-listbox"
+          >
+            <span class="accent-dot" id="accent-current-dot" aria-hidden="true"></span>
+            <span class="accent-current-name" id="accent-current-name">Vinho</span>
+            <svg class="accent-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <ul class="accent-listbox" id="accent-listbox" role="listbox" aria-label="Escolher paleta tonal" hidden></ul>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <label class="row-option" for="toggle-legacy">
+        <div class="row-copy">
+          <span class="row-title">Sistemas legados</span>
+          <span class="row-desc">Documentos, atestados e tabelas em *.ufop.br</span>
+        </div>
+        <input type="checkbox" id="toggle-legacy" checked class="mini-check" />
+      </label>
+    </section>
+
+    <footer class="popup-footer">
+      <span>Dica: pressione <kbd>Ctrl</kbd> + <kbd>K</kbd> no portal para buscar</span>
+    </footer>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

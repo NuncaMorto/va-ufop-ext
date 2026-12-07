@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-br" style="height: auto; min-height: 100%;">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Página Inicial - MinhaUfop (Fixture)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <!-- Fallback flaticon glyphs so local fixture displays crisp icons just like MinhaUFOP -->
+  <style>
+    body { background: #f4f4f4; }
+    .flaticon-socorro::before { content: "\f4c4"; font-family: "Font Awesome 5 Free"; font-weight: 900; }
+    .flaticon-livro-1::before { content: "\f02d"; font-family: "Font Awesome 5 Free"; font-weight: 900; }
+    .flaticon-universidade::before { content: "\f19d"; font-family: "Font Awesome 5 Free"; font-weight: 900; }
+    .flaticon-pesquisa-1::before { content: "\f201"; font-family: "Font Awesome 5 Free"; font-weight: 900; }
+    .flaticon-process::before { content: "\f085"; font-family: "Font Awesome 5 Free"; font-weight: 900; }
+    /* Original Angular component styles from MinhaUFOP */
+    #header-minhaUfop[_ngcontent-orr-c58]{height:138px;width:100%}
+    #cabecalho-minhaUfop[_ngcontent-orr-c58]{background:#fff;min-height:60px}
+    .links-cabecalho-mobile[_ngcontent-orr-c58]{display:none}
+    .selecao-perfil-mobile[_ngcontent-orr-c55]{display:none}
+    #listaPerfis[_ngcontent-orr-c55]{list-style:none;display:flex;flex-direction:row;padding:12px 0 0;margin:0;font-size:12px;font-weight:700}
+    #listaPerfis[_ngcontent-orr-c55] li[_ngcontent-orr-c55]{flex:1;max-width:230px;min-width:170px;text-align:center;height:48px;margin:0 4px;border-top-left-radius:7px;border-top-right-radius:7px;background-color:#d4d4d4}
+    #listaPerfis[_ngcontent-orr-c55] li.actived[_ngcontent-orr-c55]{background-color:#fff;color:#000}
+    .itemMenu-minhaUfop[_ngcontent-orr-c66]{background-color:#fff;margin:3px 3px 30px;height:120px;position:relative}
+    .linkMenuPrincipal[_ngcontent-orr-c66]{display:block;width:100%;height:100%;padding:5px}
+    .linkMenuPrincipal[_ngcontent-orr-c66] .icone-aplicacao[_ngcontent-orr-c66]{color:#8b0000}
+    .linkMenuPrincipal[_ngcontent-orr-c66] .icone-aplicacao[_ngcontent-orr-c66]:before{font-size:55px}
+    .chevron-menu[_ngcontent-orr-c66]{position:absolute;right:13px;top:7px;font-size:20px;color:#ccc}
+    .submenu-minhaUfop[_ngcontent-orr-c66]{position:absolute;left:0;z-index:1040;max-height:330px;overflow-y:auto}
+    .painel-info[_ngcontent-orr-c68]{margin:10px 0 10px 10px;background-color:#fff;padding:10px;border:1px solid #e1e1e1}
+    .painel-info[_ngcontent-orr-c68] .titulo[_ngcontent-orr-c68]{font-size:14px;color:#972e44;text-align:center;font-weight:700}
+    .saldo-ru[_ngcontent-orr-c68]{text-align:center;font-size:30px;color:#000}
+    .btn-boleto[_ngcontent-orr-c68]{background-color:#972e44;color:#fff;border-radius:50px!important;min-width:130px;display:block;margin:5px auto}
+    .box-pesquisa-app[_ngcontent-orr-c56]{width:300px;border-radius:19px;background-color:#fff;border:1px solid #cfcfcf;position:relative}
+  </style>
+
+  <!-- Extension Assets -->
+  <script src="./preview-seed.js"></script>
+  <script>window.__VA_ASSET_BASE__ = "../../src";</script>
+  <link rel="stylesheet" href="../../src/styles/tokens.css" />
+  <link rel="stylesheet" href="../../src/styles/minhaufop-login.css" />
+  <link rel="stylesheet" href="../../src/styles/minhaufop-dashboard.css" />
+  <link rel="stylesheet" href="../../src/styles/components.css" />
+  <script src="../../src/shared/storage.js"></script>
+  <script src="../../src/content/boot.js"></script>
+</head>
+<body>
+  <app-root _nghost-orr-c54="" ng-version="9.0.7">
+    <app-home _nghost-orr-c68="">
+      <app-minha-ufop _ngcontent-orr-c68="" _nghost-orr-c58="">
+        <div _ngcontent-orr-c58="" class="minhaUfop-page-area d-flex flex-column h-100">
+          <div _ngcontent-orr-c58="" id="header-minhaUfop" role="banner">
+            <div _ngcontent-orr-c58="" id="area-acessibilidade" class="container d-flex">
+              <ul _ngcontent-orr-c58="" id="menu-acessibilidade" class="list-inline">
+                <li _ngcontent-orr-c58="" class="list-inline-item"><a _ngcontent-orr-c58="" href="#irconteudo">Ir para conteúdo <span _ngcontent-orr-c58="">1</span></a></li>
+                <li _ngcontent-orr-c58="" class="list-inline-item"><a _ngcontent-orr-c58="" href="#irmenuprincipal">Ir para o menu <span _ngcontent-orr-c58="">2</span></a></li>
+                <li _ngcontent-orr-c58="" class="list-inline-item"><a _ngcontent-orr-c58="" href="#pesquisar-aplicacao">Ir para busca <span _ngcontent-orr-c58="">3</span></a></li>
+              </ul>
+              <ul _ngcontent-orr-c58="" id="menu-acessibilidade-ferramentas" class="list-inline">
+                <li _ngcontent-orr-c58="" class="list-inline-item"><a _ngcontent-orr-c58="" href="#altocontraste">Alto contraste</a></li>
+                <li _ngcontent-orr-c58="" class="list-inline-item"><a _ngcontent-orr-c58="" href="#zoom-menos">A-</a></li>
+                <li _ngcontent-orr-c58="" class="list-inline-item"><a _ngcontent-orr-c58="" href="#zoom-normal">A</a></li>
+                <li _ngcontent-orr-c58="" class="list-inline-item"><a _ngcontent-orr-c58="" href="#zoom-mais">A+</a></li>
+              </ul>
+            </div>
+
+            <app-selecao-perfil _ngcontent-orr-c58="" class="selecao-perfil" _nghost-orr-c55="">
+              <div _ngcontent-orr-c55="" class="selecao-perfil container">
+                <ul _ngcontent-orr-c55="" id="listaPerfis" role="listbox">
+                  <li _ngcontent-orr-c55="" role="option" aria-selected="true" class="actived">
+                    <a _ngcontent-orr-c55="" href="javascript:void(0)">Aluno de Graduação <small _ngcontent-orr-c55="">00.0.0000</small></a>
+                  </li>
+                  <li _ngcontent-orr-c55="" role="option">
+                    <a _ngcontent-orr-c55="" href="javascript:void(0)">Visitante <small _ngcontent-orr-c55="">000.000.000-00</small></a>
+                  </li>
+                  <li _ngcontent-orr-c55="" role="option">
+                    <a _ngcontent-orr-c55="" href="javascript:void(0)">Candidato da Pós-Graduação <small _ngcontent-orr-c55="">000.000.000-00</small></a>
+                  </li>
+                </ul>
+              </div>
+            </app-selecao-perfil>
+
+            <div _ngcontent-orr-c58="" id="cabecalho-minhaUfop" class="shadow-sm">
+              <div _ngcontent-orr-c58="" class="container d-flex pl-0" style="height: 70px;">
+                <div _ngcontent-orr-c58="" class="links-cabecalho flex-fill align-self-center h-100">
+                  <ul _ngcontent-orr-c58="" class="d-flex justify-content-start list-inline h-100">
+                    <li _ngcontent-orr-c58="" class="align-self-end mr-4">
+                      <a _ngcontent-orr-c58="" class="router-link-active" href="#home">
+                        <img _ngcontent-orr-c58="" src="../../src/assets/icons/brand-icon.svg" height="44" alt="Ícone MinhaUFOP" />
+                      </a>
+                    </li>
+                    <li _ngcontent-orr-c58="" class="align-self-center" style="font-size: 0.8em;">
+                      ESTUDANTE EXEMPLO DA SILVA <br _ngcontent-orr-c58="" /> estudante.exemplo@aluno.ufop.edu.br
+                    </li>
+                  </ul>
+                </div>
+
+                <div _ngcontent-orr-c58="" class="perfil-cabecalho align-self-center d-flex">
+                  <app-pesquisa-aplicacao _ngcontent-orr-c58="" class="app-pesquisa-aplicacao" _nghost-orr-c56="">
+                    <div _ngcontent-orr-c56="" id="pesquisar-aplicacao" class="ng-autocomplete box-pesquisa-app shadow-sm">
+                      <input _ngcontent-orr-c56="" id="input-pesquisar-aplicacao" type="text" placeholder="Pesquisar Aplicações" class="form-control input-pesquisa-app" autocomplete="off" />
+                      <i _ngcontent-orr-c56="" aria-hidden="true" class="fa fa-search"></i>
+                    </div>
+                  </app-pesquisa-aplicacao>
+
+                  <app-menu-perfil _ngcontent-orr-c58="" _nghost-orr-c57="">
+                    <div _ngcontent-orr-c57="" class="btn-group container-menu-perfil">
+                      <a _ngcontent-orr-c57="" href="#perfil" role="button" class="btn-menu-perfil d-flex align-items-center justify-content-center" style="text-decoration:none;font-weight:800;color:var(--va-highlight);">
+                        ES
+                      </a>
+                    </div>
+                  </app-menu-perfil>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div _ngcontent-orr-c58="" id="body-minhaUfop" role="main" class="mt-3">
+            <div _ngcontent-orr-c68="" class="container px-md-0">
+              <div _ngcontent-orr-c68="" class="row w-100">
+                <div _ngcontent-orr-c68="" class="col-12 mt-3 pr-md-0">
+                  <nav _ngcontent-orr-c68="" aria-label="Histórico de Navegação (Breadcrumbs)" class="container-fluid px-0">
+                    <ol _ngcontent-orr-c68="" class="breadcrumb shadow-sm">
+                      <li _ngcontent-orr-c68="" class="breadcrumb-item"><a _ngcontent-orr-c68="" href="#home">Página Inicial</a></li>
+                    </ol>
+                  </nav>
+                </div>
+
+                <div _ngcontent-orr-c68="" class="col-lg-8 col-md-12 pr-md-0">
+                  <app-menu-principal _ngcontent-orr-c68="" id="menu-minhaUfop" _nghost-orr-c66="">
+                    <div _ngcontent-orr-c66="" id="menuPrincipalMinhaUfop" style="padding-top: 25px;">
+                      <div _ngcontent-orr-c66="" class="row row-cols-1 row-cols-lg-2">
+
+                        <div _ngcontent-orr-c66="" class="col-12 w-100">
+                          <div _ngcontent-orr-c66="" class="itemMenu-minhaUfop shadow-sm rounded">
+                            <a _ngcontent-orr-c66="" role="button" data-toggle="collapse" aria-expanded="false" class="linkMenuPrincipal rounded h-100 collapsed" href="#collapseACE">
+                              <div _ngcontent-orr-c66="" class="container h-100 no-gutters">
+                                <div _ngcontent-orr-c66="" class="row align-items-center h-100">
+                                  <div _ngcontent-orr-c66="" class="col-lg-auto"><span _ngcontent-orr-c66="" class="icone-aplicacao flaticon-socorro"></span></div>
+                                  <div _ngcontent-orr-c66="" class="col"><span _ngcontent-orr-c66="">ASSISTÊNCIA ESTUDANTIL</span></div>
+                                </div>
+                              </div>
+                              <i _ngcontent-orr-c66="" class="chevron-menu fa fa-chevron-down"></i>
+                            </a>
+                            <div _ngcontent-orr-c66="" class="submenu-minhaUfop w-100 collapse" id="collapseACE">
+                              <div _ngcontent-orr-c66="" class="card card-body">
+                                <ul _ngcontent-orr-c66="" class="list-group list-unstyled">
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="#app-133"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">CADASTRO PARA PROGRAMAS DE ASSISTÊNCIA ESTUDANTIL</span></a></li>
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="#app-135"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">CONSULTA BOLSAS ALUNO</span></a></li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div _ngcontent-orr-c66="" class="col-12 w-100">
+                          <div _ngcontent-orr-c66="" class="itemMenu-minhaUfop shadow-sm rounded">
+                            <a _ngcontent-orr-c66="" role="button" data-toggle="collapse" aria-expanded="false" class="linkMenuPrincipal rounded h-100 collapsed" href="#collapseBIB">
+                              <div _ngcontent-orr-c66="" class="container h-100 no-gutters">
+                                <div _ngcontent-orr-c66="" class="row align-items-center h-100">
+                                  <div _ngcontent-orr-c66="" class="col-lg-auto"><span _ngcontent-orr-c66="" class="icone-aplicacao flaticon-livro-1"></span></div>
+                                  <div _ngcontent-orr-c66="" class="col"><span _ngcontent-orr-c66="">BIBLIOTECA DIGITAL</span></div>
+                                </div>
+                              </div>
+                              <i _ngcontent-orr-c66="" class="chevron-menu fa fa-chevron-down"></i>
+                            </a>
+                            <div _ngcontent-orr-c66="" class="submenu-minhaUfop w-100 collapse" id="collapseBIB">
+                              <div _ngcontent-orr-c66="" class="card card-body">
+                                <ul _ngcontent-orr-c66="" class="list-group list-unstyled">
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="#app-186"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">BIBLIOTECA DIGITAL DE TCC</span></a></li>
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="#app-185"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">CATÁLOGO ONLINE</span></a></li>
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="#app-187"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">PERIÓDICOS CAPES</span></a></li>
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="#app-202"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">SIOF - SISTEMA INTEGRADO DE SOLICITAÇÃO ONLINE DE FICHAS</span></a></li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div _ngcontent-orr-c66="" class="col-12 w-100">
+                          <div _ngcontent-orr-c66="" class="itemMenu-minhaUfop shadow-sm rounded">
+                            <a _ngcontent-orr-c66="" role="button" data-toggle="collapse" aria-expanded="true" class="linkMenuPrincipal rounded h-100" href="#collapseGRA">
+                              <div _ngcontent-orr-c66="" class="container h-100 no-gutters">
+                                <div _ngcontent-orr-c66="" class="row align-items-center h-100">
+                                  <div _ngcontent-orr-c66="" class="col-lg-auto"><span _ngcontent-orr-c66="" class="icone-aplicacao flaticon-universidade"></span></div>
+                                  <div _ngcontent-orr-c66="" class="col"><span _ngcontent-orr-c66="">GRADUAÇÃO</span></div>
+                                </div>
+                              </div>
+                              <i _ngcontent-orr-c66="" class="chevron-menu fa fa-chevron-down"></i>
+                            </a>
+                            <div _ngcontent-orr-c66="" class="submenu-minhaUfop w-100 collapse show" id="collapseGRA">
+                              <div _ngcontent-orr-c66="" class="card card-body">
+                                <ul _ngcontent-orr-c66="" class="list-group list-unstyled">
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="/minhaufop/carregar-aplicacao?codAplicacao=235"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">ACESSO DIPLOMA DIGITAL (para diplomas emitidos a partir de 1º de janeiro de 2022)</span></a></li>
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="/minhaufop/carregar-aplicacao?codAplicacao=116"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">ATESTADO DE MATRÍCULA INDIVIDUAL</span></a></li>
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="/minhaufop/carregar-aplicacao?codAplicacao=65"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">COMPONENTES CURRICULARES QUE FALTAM PARA O ALUNO CURSAR</span></a></li>
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="/minhaufop/carregar-aplicacao?codAplicacao=115"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">HISTÓRICO ESCOLAR</span></a></li>
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="/minhaufop/carregar-aplicacao?codAplicacao=69"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">MATRIZ CURRICULAR</span></a></li>
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="/minhaufop/carregar-aplicacao?codAplicacao=164"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">MOODLE GRADUAÇÃO PRESENCIAL 2026/2</span></a></li>
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="/minhaufop/carregar-aplicacao?codAplicacao=112"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">SOLICITAÇÃO DE AJUSTE DE MATRÍCULA</span></a></li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div _ngcontent-orr-c66="" class="col-12 w-100">
+                          <div _ngcontent-orr-c66="" class="itemMenu-minhaUfop shadow-sm rounded">
+                            <a _ngcontent-orr-c66="" role="button" data-toggle="collapse" aria-expanded="false" class="linkMenuPrincipal rounded h-100 collapsed" href="#collapsePOS">
+                              <div _ngcontent-orr-c66="" class="container h-100 no-gutters">
+                                <div _ngcontent-orr-c66="" class="row align-items-center h-100">
+                                  <div _ngcontent-orr-c66="" class="col-lg-auto"><span _ngcontent-orr-c66="" class="icone-aplicacao flaticon-pesquisa-1"></span></div>
+                                  <div _ngcontent-orr-c66="" class="col"><span _ngcontent-orr-c66="">PESQUISA E PÓS-GRADUAÇÃO</span></div>
+                                </div>
+                              </div>
+                              <i _ngcontent-orr-c66="" class="chevron-menu fa fa-chevron-down"></i>
+                            </a>
+                            <div _ngcontent-orr-c66="" class="submenu-minhaUfop w-100 collapse" id="collapsePOS">
+                              <div _ngcontent-orr-c66="" class="card card-body">
+                                <ul _ngcontent-orr-c66="" class="list-group list-unstyled">
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="#app-192"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">SISTEMA DE RESERVA DE EQUIPAMENTOS MULTIUSUARIO</span></a></li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div _ngcontent-orr-c66="" class="col-12 w-100">
+                          <div _ngcontent-orr-c66="" class="itemMenu-minhaUfop shadow-sm rounded">
+                            <a _ngcontent-orr-c66="" role="button" data-toggle="collapse" aria-expanded="false" class="linkMenuPrincipal rounded h-100 collapsed" href="#collapseSER">
+                              <div _ngcontent-orr-c66="" class="container h-100 no-gutters">
+                                <div _ngcontent-orr-c66="" class="row align-items-center h-100">
+                                  <div _ngcontent-orr-c66="" class="col-lg-auto"><span _ngcontent-orr-c66="" class="icone-aplicacao flaticon-process"></span></div>
+                                  <div _ngcontent-orr-c66="" class="col"><span _ngcontent-orr-c66="">SERVIÇOS</span></div>
+                                </div>
+                              </div>
+                              <i _ngcontent-orr-c66="" class="chevron-menu fa fa-chevron-down"></i>
+                            </a>
+                            <div _ngcontent-orr-c66="" class="submenu-minhaUfop w-100 collapse" id="collapseSER">
+                              <div _ngcontent-orr-c66="" class="card card-body">
+                                <ul _ngcontent-orr-c66="" class="list-group list-unstyled">
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="/minhaufop/carregar-aplicacao?codAplicacao=144"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">DOCUMENTOS DIGITAIS EMITIDOS</span></a></li>
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="/minhaufop/carregar-aplicacao?codAplicacao=211"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">SERVIÇO RU - RECARGA</span></a></li>
+                                  <li><a target="_blank" class="list-group-item list-group-item-action d-flex" href="/minhaufop/carregar-aplicacao?codAplicacao=82"><span><i class="fas fa-external-link-square-alt" style="color: darkred; margin: 4px;"></i></span><span style="margin-left: 16px;">SISRU - ÁREA DO USUARIO</span></a></li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </app-menu-principal>
+                </div>
+
+                <div _ngcontent-orr-c68="" id="informacoes-minhaUfop" class="col-lg-4 col-md-12 mt-3 pr-md-0 pl-sm-0">
+                  <div _ngcontent-orr-c68="" class="painel-info shadow-sm rounded">
+                    <h4 _ngcontent-orr-c68="" id="titulo-ultimas-aplicacoes" class="titulo">Últimas Aplicações Acessadas</h4>
+                    <ul _ngcontent-orr-c68="" id="ultimasAplicacoes-minhaUfop" class="list-group list-group-flush">
+                      <li class="list-group-item"><a href="#149"> SERVIÇOS - EMISSÃO DE DOCUMENTOS <i class="fas fa-external-link-square-alt"></i></a></li>
+                      <li class="list-group-item"><a href="#144"> SERVIÇOS - DOCUMENTOS DIGITAIS EMITIDOS <i class="fas fa-external-link-square-alt"></i></a></li>
+                      <li class="list-group-item"><a href="#164"> GRADUAÇÃO - MOODLE GRADUAÇÃO PRESENCIAL 2026/2 <i class="fas fa-external-link-square-alt"></i></a></li>
+                    </ul>
+                  </div>
+
+                  <div _ngcontent-orr-c68="" class="painel-info shadow-sm rounded">
+                    <h4 _ngcontent-orr-c68="" id="titulo-mensagens" class="titulo">
+                      <a _ngcontent-orr-c68="" class="link-titulo" href="#mensagens">Mensagens</a>
+                    </h4>
+                    <ul _ngcontent-orr-c68="" id="mensagens-minhaufop" class="list-group list-group-flush">
+                      <li class="list-group-item">
+                        <a href="#msg-1" class="link-mensagem">
+                          <strong>ABERTAS INSCRIÇÕES PARA OS EDITAIS DE INICIAÇÃO CIENTÍFICA - 1º SEMESTRE DE 2027</strong>
+                          <br /><span>DE: DICIEN</span>
+                          <br /><span>Data de Envio: 23/11/2026</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div _ngcontent-orr-c68="" class="painel-info shadow-sm rounded">
+                    <h4 _ngcontent-orr-c68="" id="titulo-saldo-ru" class="titulo">Saldo RU</h4>
+                    <div _ngcontent-orr-c68="" class="saldo-ru text-danger">
+                      <span _ngcontent-orr-c68=""> -R$&nbsp;20,60 </span>
+                    </div>
+                    <div _ngcontent-orr-c68="" class="text-center div-qr-code">
+                      <img _ngcontent-orr-c68="" alt="QR Code RU" class="qr-code-ru" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWAQAAAAAUekxPAAAA8ElEQVR42s2WsQ2FMAxED6WgQWIERmE0MhqjMAIlRRT/cxz+Fx/qmDRBL411vrOB3E5ChJ5ZuoRxK9+DH9OStjl2qefF78ORZbAwMjn0QvBnYvW9glGye83NWe2bpFLmpZfNmfk55nD8e7w5q+HWp/HMuRezUGFBoGRARu/I6JpRVmOz5CCOjAHXvvEJU1Fq8GNAv0+riqRNs2x5MaqzA0udf6aVEzv9rFYSlunJfjkXSrZ06ZL9xszmn3Akg+0TV1Z3FK0k35noy9TW7FvVypfpcuIs1vXgyOq+RIkYj85iL1b9bDsqXrLVmj39jz+wD7csevS3I5+zAAAAAElFTkSuQmCC" />
+                    </div>
+                    <div>
+                      <a href="#recarga" class="btn btn-boleto">Recarregar Saldo <i class="fas fa-external-link-square-alt"></i></a>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </app-minha-ufop>
+    </app-home>
+  </app-root>
+
+  <script src="../../src/content/title-case.js"></script>
+  <script src="../../src/content/command-palette.js"></script>
+  <script src="../../src/content/minhaufop-enhancer.js"></script>
+  <script src="../../src/content/index.js"></script>
+</body>
+</html>

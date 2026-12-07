@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Vida Acadêmica Design System — Semantic Tokens & 9 Tonal Palettes (SSOT)
+   Scoped strictly to :root[data-va-enabled="true"] so toggling OFF restores
+   the original UFOP portal instantaneously with zero side effects.
+   ========================================================================== */
+
+:root[data-va-enabled="true"] {
+  color-scheme: light;
+
+  --va-font-sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --va-font-mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+
+  /* Default Canonical Palette: RED (Vinho) — Light */
+  --va-canvas: #fbf5f6;
+  --va-surface-1: #ffffff;
+  --va-surface-2: #f2e4e7;
+  --va-surface-3: #ead6db;
+  --va-primary: #8c1d35;
+  --va-primary-hover: #73162a;
+  --va-on-primary: #ffffff;
+  --va-highlight: #8c1d35;
+  --va-ink: #2b1217;
+  --va-muted: #524b4e;
+
+  --va-hairline: color-mix(in srgb, var(--va-ink) 11%, transparent);
+  --va-hairline-strong: color-mix(in srgb, var(--va-ink) 20%, transparent);
+
+  /* Semantic Status — Light */
+  --va-success-bg: #e1efe8;
+  --va-success-fg: #1e6625;
+  --va-warn-bg: #f8ecd5;
+  --va-warn-fg: #7a4c00;
+  --va-danger-bg: #f9e3e6;
+  --va-danger-fg: #b71c2b;
+  --va-info-bg: #e3ecfb;
+  --va-info-fg: #1d4ed8;
+
+  /* Spacing & Radii (from design-tokens/tokens.json) */
+  --va-space-xs: 4px;
+  --va-space-sm: 8px;
+  --va-space-md: 12px;
+  --va-space-lg: 16px;
+  --va-space-xl: 20px;
+  --va-space-xxl: 24px;
+  --va-space-section: 28px;
+
+  --va-radius-chip: 999px;
+  --va-radius-control: 16px;
+  --va-radius-card: 24px;
+  --va-radius-grouped: 26px;
+  --va-radius-sheet: 30px;
+
+  /* Elevation */
+  --va-shadow: 0 20px 48px rgba(43, 18, 23, 0.11);
+  --va-shadow-sm: 0 8px 22px color-mix(in srgb, var(--va-ink) 6%, transparent);
+  --va-focus-ring: 0 0 0 3px color-mix(in srgb, var(--va-highlight) 24%, transparent);
+}
+
+/* ==========================================================================
+   9 Tonal Palettes — Light Mode (Synced 1:1 with Vida Acadêmica App)
+   ========================================================================== */
+
+:root[data-va-enabled="true"][data-va-accent="RED"] {
+  --va-canvas: #fbf5f6; --va-surface-1: #ffffff; --va-surface-2: #f2e4e7; --va-surface-3: #ead6db;
+  --va-primary: #8c1d35; --va-primary-hover: #73162a; --va-on-primary: #ffffff; --va-highlight: #8c1d35;
+  --va-ink: #2b1217; --va-shadow: 0 20px 48px rgba(43, 18, 23, 0.11);
+}
+:root[data-va-enabled="true"][data-va-accent="GREEN"] {
+  --va-canvas: #f3f9f6; --va-surface-1: #ffffff; --va-surface-2: #e1efe8; --va-surface-3: #cde3d8;
+  --va-primary: #216b4a; --va-primary-hover: #19543a; --va-on-primary: #ffffff; --va-highlight: #216b4a;
+  --va-ink: #11291f; --va-shadow: 0 20px 48px rgba(17, 41, 31, 0.11);
+}
+:root[data-va-enabled="true"][data-va-accent="ORANGE"] {
+  --va-canvas: #fbf6f3; --va-surface-1: #ffffff; --va-surface-2: #f4e6dd; --va-surface-3: #ead4c6;
+  --va-primary: #b54717; --va-primary-hover: #963a12; --va-on-primary: #ffffff; --va-highlight: #b54717;
+  --va-ink: #2e170d; --va-shadow: 0 20px 48px rgba(46, 23, 13, 0.11);
+}
+:root[data-va-enabled="true"][data-va-accent="PURPLE"] {
+  --va-canvas: #f7f5fc; --va-surface-1: #ffffff; --va-surface-2: #eae4f7; --va-surface-3: #dcd3f2;
+  --va-primary: #5f3dc4; --va-primary-hover: #4d30a3; --va-on-primary: #ffffff; --va-highlight: #5f3dc4;
+  --va-ink: #1e1438; --va-shadow: 0 20px 48px rgba(30, 20, 56, 0.11);
+}
+:root[data-va-enabled="true"][data-va-accent="YELLOW"] {
+  --va-canvas: #faf7f0; --va-surface-1: #ffffff; --va-surface-2: #f0e7d1; --va-surface-3: #e5d7b5;
+  --va-primary: #9a680e; --va-primary-hover: #7d540b; --va-on-primary: #ffffff; --va-highlight: #9a680e;
+  --va-ink: #2e2107; --va-shadow: 0 20px 48px rgba(46, 33, 7, 0.11);
+}
+:root[data-va-enabled="true"][data-va-accent="CYAN"] {
+  --va-canvas: #f2f9fa; --va-surface-1: #ffffff; --va-surface-2: #dfeef1; --va-surface-3: #cbe2e7;
+  --va-primary: #126e7b; --va-primary-hover: #0e5863; --va-on-primary: #ffffff; --va-highlight: #126e7b;
+  --va-ink: #0d282d; --va-shadow: 0 20px 48px rgba(13, 40, 45, 0.11);
+}
+:root[data-va-enabled="true"][data-va-accent="BROWN"] {
+  --va-canvas: #faf6f3; --va-surface-1: #ffffff; --va-surface-2: #efe6e0; --va-surface-3: #e2d4cb;
+  --va-primary: #734a34; --va-primary-hover: #5c3b29; --va-on-primary: #ffffff; --va-highlight: #734a34;
+  --va-ink: #291a12; --va-shadow: 0 20px 48px rgba(41, 26, 18, 0.11);
+}
+:root[data-va-enabled="true"][data-va-accent="PINK"] {
+  --va-canvas: #fcf4f8; --va-surface-1: #ffffff; --va-surface-2: #f4e2eb; --va-surface-3: #ebd0de;
+  --va-primary: #a62660; --va-primary-hover: #871e4e; --va-on-primary: #ffffff; --va-highlight: #a62660;
+  --va-ink: #300f1e; --va-shadow: 0 20px 48px rgba(48, 15, 30, 0.11);
+}
+:root[data-va-enabled="true"][data-va-accent="BLUE"] {
+  --va-canvas: #f3f7fc; --va-surface-1: #ffffff; --va-surface-2: #e2ebf8; --va-surface-3: #ceddf3;
+  --va-primary: #2557b8; --va-primary-hover: #1d4696; --va-on-primary: #ffffff; --va-highlight: #2557b8;
+  --va-ink: #121f3b; --va-shadow: 0 20px 48px rgba(18, 31, 59, 0.11);
+}
+
+/* ==========================================================================
+   9 Tonal Palettes — Dark Mode (Synced 1:1 with Vida Acadêmica App)
+   ========================================================================== */
+
+:root[data-va-enabled="true"][data-va-theme="dark"] {
+  color-scheme: dark;
+
+  --va-canvas: #151112;
+  --va-surface-1: #231a1d;
+  --va-surface-2: #312428;
+  --va-surface-3: #3f2e33;
+  --va-primary: #a82e42;
+  --va-primary-hover: #c0384e;
+  --va-on-primary: #ffffff;
+  --va-highlight: #f2b8c1;
+  --va-ink: #f6f4f5;
+  --va-muted: #ccc6ca;
+
+  --va-hairline: color-mix(in srgb, var(--va-ink) 13%, transparent);
+  --va-hairline-strong: color-mix(in srgb, var(--va-ink) 23%, transparent);
+
+  /* Semantic Status — Dark */
+  --va-success-bg: #22352c;
+  --va-success-fg: #9ce0b9;
+  --va-warn-bg: #362814;
+  --va-warn-fg: #f4ca7a;
+  --va-danger-bg: #3b1c22;
+  --va-danger-fg: #f8aab5;
+  --va-info-bg: #1b2a44;
+  --va-info-fg: #93c5fd;
+
+  /* Elevation — Dark */
+  --va-shadow: 0 24px 56px rgba(0, 0, 0, 0.52);
+  --va-shadow-sm: 0 10px 26px rgba(0, 0, 0, 0.34);
+  --va-focus-ring: 0 0 0 3px color-mix(in srgb, var(--va-highlight) 26%, transparent);
+}
+
+:root[data-va-enabled="true"][data-va-theme="dark"][data-va-accent="RED"] {
+  --va-canvas: #151112; --va-surface-1: #231a1d; --va-surface-2: #312428; --va-surface-3: #3f2e33;
+  --va-primary: #a82e42; --va-primary-hover: #c0384e; --va-on-primary: #ffffff; --va-highlight: #f2b8c1;
+}
+:root[data-va-enabled="true"][data-va-theme="dark"][data-va-accent="GREEN"] {
+  --va-canvas: #101513; --va-surface-1: #1a2520; --va-surface-2: #25352e; --va-surface-3: #30453c;
+  --va-primary: #267a54; --va-primary-hover: #2e9164; --va-on-primary: #ffffff; --va-highlight: #a6dfc3;
+}
+:root[data-va-enabled="true"][data-va-theme="dark"][data-va-accent="ORANGE"] {
+  --va-canvas: #161210; --va-surface-1: #261e19; --va-surface-2: #362a23; --va-surface-3: #46362d;
+  --va-primary: #bd501e; --va-primary-hover: #d45d27; --va-on-primary: #ffffff; --va-highlight: #f7c4a8;
+}
+:root[data-va-enabled="true"][data-va-theme="dark"][data-va-accent="PURPLE"] {
+  --va-canvas: #131117; --va-surface-1: #201c29; --va-surface-2: #2d273b; --va-surface-3: #3b334d;
+  --va-primary: #7554d1; --va-primary-hover: #886ae0; --va-on-primary: #ffffff; --va-highlight: #cfc0fa;
+}
+:root[data-va-enabled="true"][data-va-theme="dark"][data-va-accent="YELLOW"] {
+  --va-canvas: #15130f; --va-surface-1: #242017; --va-surface-2: #332d20; --va-surface-3: #423a29;
+  --va-primary: #e0ae43; --va-primary-hover: #ebc05e; --va-on-primary: #211602; --va-highlight: #f2d591;
+}
+:root[data-va-enabled="true"][data-va-theme="dark"][data-va-accent="CYAN"] {
+  --va-canvas: #101517; --va-surface-1: #192428; --va-surface-2: #233339; --va-surface-3: #2d424a;
+  --va-primary: #177c8a; --va-primary-hover: #1d92a2; --va-on-primary: #ffffff; --va-highlight: #9ee0e8;
+}
+:root[data-va-enabled="true"][data-va-theme="dark"][data-va-accent="BROWN"] {
+  --va-canvas: #151210; --va-surface-1: #241e1b; --va-surface-2: #332b26; --va-surface-3: #423831;
+  --va-primary: #8f6249; --va-primary-hover: #a37257; --va-on-primary: #ffffff; --va-highlight: #dfc2b2;
+}
+:root[data-va-enabled="true"][data-va-theme="dark"][data-va-accent="PINK"] {
+  --va-canvas: #161114; --va-surface-1: #261b21; --va-surface-2: #36252f; --va-surface-3: #47303d;
+  --va-primary: #c43e78; --va-primary-hover: #d94e8a; --va-on-primary: #ffffff; --va-highlight: #f5b8d2;
+}
+:root[data-va-enabled="true"][data-va-theme="dark"][data-va-accent="BLUE"] {
+  --va-canvas: #101318; --va-surface-1: #1a212d; --va-surface-2: #252f40; --va-surface-3: #303d54;
+  --va-primary: #356ad1; --va-primary-hover: #497de3; --va-on-primary: #ffffff; --va-highlight: #b3ccf8;
+}
+
+/* Hide injected UX widgets immediately if user toggles extension OFF */
+:root:not([data-va-enabled="true"]) .va-injected {
+  display: none !important;
+}
+
+/* Custom subtle scrollbars when active */
+:root[data-va-enabled="true"][data-va-mode] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+:root[data-va-enabled="true"][data-va-mode] ::-webkit-scrollbar-track {
+  background: var(--va-canvas);
+}
+
+:root[data-va-enabled="true"][data-va-mode] ::-webkit-scrollbar-thumb {
+  background: var(--va-hairline-strong);
+  border-radius: var(--va-radius-chip);
+  border: 2px solid var(--va-canvas);
+}
+
+:root[data-va-enabled="true"][data-va-mode] ::-webkit-scrollbar-thumb:hover {
+  background: var(--va-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-va-enabled="true"] *,
+  :root[data-va-enabled="true"] *::before,
+  :root[data-va-enabled="true"] *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

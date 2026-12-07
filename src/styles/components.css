@@ -1,0 +1,453 @@
+/* ==========================================================================
+   Vida Acadêmica Injected UX Components
+   - Ctrl+K Search Shortcut Pill & Command Palette Modal
+   - Pinned Favorites ("Acesso Rápido") Strip & Star Buttons
+   - Header Quick Theme Toggle & Saldo RU Privacy Toggle
+   ========================================================================== */
+
+/* Ctrl+K Shortcut Badge inside Search Input */
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-kbd-trigger {
+  position: absolute;
+  right: 34px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--va-surface-2);
+  border: 1px solid var(--va-hairline-strong);
+  color: var(--va-muted);
+  font-family: var(--va-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-kbd-trigger:hover {
+  border-color: var(--va-highlight);
+  color: var(--va-highlight);
+}
+
+/* Header Quick Theme Button & Compact Accent Palette Selector */
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-theme-quick-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--va-hairline-strong);
+  background: var(--va-surface-1);
+  color: var(--va-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-theme-quick-btn:hover {
+  background: var(--va-surface-2);
+  border-color: var(--va-highlight);
+  color: var(--va-highlight);
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-trigger {
+  height: 40px;
+  padding: 0 11px;
+  border-radius: var(--va-radius-chip);
+  border: 1px solid var(--va-hairline-strong);
+  background: var(--va-surface-1);
+  color: var(--va-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-trigger:hover,
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-trigger[aria-expanded="true"] {
+  background: var(--va-surface-2);
+  border-color: var(--va-highlight);
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--va-primary);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16);
+  flex-shrink: 0;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-chevron {
+  color: var(--va-muted);
+  transition: transform 0.18s ease;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-trigger[aria-expanded="true"] .va-accent-chevron {
+  transform: rotate(180deg);
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 196px;
+  padding: 6px;
+  background: var(--va-surface-1);
+  border: 1px solid var(--va-hairline-strong);
+  border-radius: 18px;
+  box-shadow: var(--va-shadow);
+  z-index: 1080;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-menu[hidden] {
+  display: none !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-option {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--va-ink);
+  font-family: var(--va-font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.12s ease;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-option:hover {
+  background: var(--va-surface-2);
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-option[aria-selected="true"] {
+  background: var(--va-surface-2);
+  color: var(--va-highlight);
+  font-weight: 700;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-option-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-accent-option-check {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: var(--va-highlight);
+}
+
+/* Favorite Star Button inside Category Submenus */
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-fav-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--va-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.38;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  z-index: 2;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .submenu-minhaUfop li:hover .va-fav-btn,
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-fav-btn[aria-pressed="true"] {
+  opacity: 1;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-fav-btn:hover {
+  background: var(--va-surface-3);
+  color: var(--va-highlight);
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-fav-btn[aria-pressed="true"] {
+  color: var(--va-highlight);
+}
+
+/* Favorites ("Acesso Rápido") Strip above Main Categories */
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-favorites-section {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  background: var(--va-surface-1);
+  border: 1px solid var(--va-hairline);
+  border-radius: var(--va-radius-card);
+  box-shadow: var(--va-shadow-sm);
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-favorites-section[hidden] {
+  display: none !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-favorites-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-favorites-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--va-highlight);
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-favorites-hint {
+  font-size: 0.75rem;
+  color: var(--va-muted);
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-favorites-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-fav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px 6px 14px;
+  border-radius: var(--va-radius-chip);
+  background: var(--va-surface-2);
+  border: 1px solid var(--va-hairline);
+  color: var(--va-ink) !important;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-fav-chip:hover {
+  background: color-mix(in srgb, var(--va-primary) 13%, var(--va-surface-2));
+  border-color: var(--va-highlight);
+  color: var(--va-highlight) !important;
+  transform: translateY(-1px);
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-fav-chip-remove {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--va-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-fav-chip-remove:hover {
+  background: var(--va-hairline-strong);
+  color: var(--va-ink);
+}
+
+/* Saldo RU Privacy Toggle Button */
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-ru-privacy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--va-radius-chip);
+  border: 1px solid var(--va-hairline-strong);
+  background: var(--va-surface-2);
+  color: var(--va-muted);
+  font-family: var(--va-font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+:root[data-va-enabled="true"][data-va-mode="minhaufop"] .va-ru-privacy-btn:hover {
+  border-color: var(--va-highlight);
+  color: var(--va-highlight);
+}
+
+/* ==========================================================================
+   Command Palette Modal (Ctrl+K / Cmd+K)
+   ========================================================================== */
+
+:root[data-va-enabled="true"] .va-cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(15, 10, 12, 0.52);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 11vh 16px 24px;
+}
+
+:root[data-va-enabled="true"] .va-cmd-backdrop[hidden] {
+  display: none !important;
+}
+
+:root[data-va-enabled="true"] .va-cmd-dialog {
+  width: min(580px, 100%);
+  background: var(--va-surface-1);
+  border: 1px solid var(--va-hairline-strong);
+  border-radius: var(--va-radius-card);
+  box-shadow: var(--va-shadow);
+  overflow: hidden;
+  font-family: var(--va-font-sans);
+  color: var(--va-ink);
+}
+
+:root[data-va-enabled="true"] .va-cmd-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--va-hairline);
+}
+
+:root[data-va-enabled="true"] .va-cmd-search-icon {
+  color: var(--va-highlight);
+  flex-shrink: 0;
+}
+
+:root[data-va-enabled="true"] .va-cmd-input {
+  flex: 1;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  color: var(--va-ink) !important;
+  font-family: var(--va-font-sans) !important;
+  font-size: 0.98rem !important;
+  font-weight: 500 !important;
+}
+
+:root[data-va-enabled="true"] .va-cmd-input::placeholder {
+  color: var(--va-muted) !important;
+}
+
+:root[data-va-enabled="true"] .va-cmd-esc {
+  font-family: var(--va-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--va-surface-2);
+  color: var(--va-muted);
+  border: 1px solid var(--va-hairline);
+  cursor: pointer;
+}
+
+:root[data-va-enabled="true"] .va-cmd-results {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px;
+  margin: 0;
+  list-style: none;
+}
+
+:root[data-va-enabled="true"] .va-cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+:root[data-va-enabled="true"] .va-cmd-item:hover,
+:root[data-va-enabled="true"] .va-cmd-item[aria-selected="true"] {
+  background: var(--va-surface-2);
+}
+
+:root[data-va-enabled="true"] .va-cmd-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+:root[data-va-enabled="true"] .va-cmd-item-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--va-ink);
+}
+
+:root[data-va-enabled="true"] .va-cmd-item[aria-selected="true"] .va-cmd-item-title {
+  color: var(--va-highlight);
+}
+
+:root[data-va-enabled="true"] .va-cmd-item-cat {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--va-muted);
+}
+
+:root[data-va-enabled="true"] .va-cmd-item-enter {
+  font-family: var(--va-font-mono);
+  font-size: 0.72rem;
+  color: var(--va-muted);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+:root[data-va-enabled="true"] .va-cmd-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--va-muted);
+  font-size: 0.88rem;
+}
+
+:root[data-va-enabled="true"] .va-cmd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-top: 1px solid var(--va-hairline);
+  background: color-mix(in srgb, var(--va-surface-2) 45%, transparent);
+  font-size: 0.74rem;
+  color: var(--va-muted);
+}

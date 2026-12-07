@@ -1,0 +1,339 @@
+/* ==========================================================================
+   UFOP Venda Online de Tickets do RU (/vendaonlineticketsru/)
+   Angular 14 + Bootstrap 5 Redesign — Vida Acadêmica Design System
+   ========================================================================== */
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] body,
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-root,
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] main {
+  background-color: var(--va-canvas) !important;
+  color: var(--va-ink) !important;
+  font-family: var(--va-font-sans) !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] main {
+  height: auto !important;
+  min-height: 100vh !important;
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+  padding: 96px 16px 56px !important;
+}
+
+/* Top Fixed App Bar */
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] header.fixed-top.bg-ufop {
+  background: color-mix(in srgb, var(--va-surface-1) 88%, transparent) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid var(--va-hairline-strong) !important;
+  box-shadow: var(--va-shadow-sm) !important;
+  min-height: 68px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] header.bg-ufop > .container-fluid {
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+  padding: 6px 24px !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] header.bg-ufop .logomarca-ufop img {
+  height: 40px !important;
+  width: auto !important;
+  border-radius: 8px !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] header.bg-ufop h1.h5 {
+  margin: 0 0 0 12px !important;
+  font-family: var(--va-font-sans) !important;
+  font-size: 1.04rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--va-ink) !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] header.bg-ufop .header-item {
+  color: var(--va-ink) !important;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] header.bg-ufop .header-item small {
+  font-family: var(--va-font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 0.76rem !important;
+  padding: 2px 8px !important;
+  border-radius: var(--va-radius-chip) !important;
+  background: var(--va-surface-2) !important;
+  color: var(--va-highlight) !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] header.bg-ufop .header-item a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 34px !important;
+  padding: 0 14px !important;
+  margin-left: 8px !important;
+  border-radius: var(--va-radius-chip) !important;
+  background: var(--va-surface-2) !important;
+  border: 1px solid var(--va-hairline-strong) !important;
+  color: var(--va-highlight) !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  line-height: 1 !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] header.bg-ufop .header-item a:hover {
+  background: var(--va-primary) !important;
+  border-color: var(--va-primary) !important;
+  color: var(--va-on-primary) !important;
+}
+
+/* Cards (Saldo Atual, Recarga, Histórico) */
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .card {
+  background: var(--va-surface-1) !important;
+  color: var(--va-ink) !important;
+  border: 1px solid var(--va-hairline) !important;
+  border-radius: var(--va-radius-card) !important;
+  box-shadow: var(--va-shadow-sm) !important;
+  overflow: hidden !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .card-header {
+  background: var(--va-surface-2) !important;
+  border-bottom: 1px solid var(--va-hairline) !important;
+  padding: 16px 22px !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .card-header h6 {
+  margin: 0 !important;
+  color: var(--va-ink) !important;
+  font-family: var(--va-font-sans) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .card-body {
+  background: transparent !important;
+  color: var(--va-ink) !important;
+  padding: 22px !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .text-muted {
+  color: var(--va-muted) !important;
+}
+
+/* Saldo Atual Tile */
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-saldo-atual .card {
+  height: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-saldo-atual .avatar-title {
+  width: 56px !important;
+  height: 56px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--va-surface-2) !important;
+  border: 1px solid var(--va-hairline) !important;
+  box-shadow: none !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-saldo-atual .avatar-title.text-danger {
+  background: var(--va-danger-bg) !important;
+  color: var(--va-danger-fg) !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-saldo-atual h4 {
+  font-family: var(--va-font-sans) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 1.95rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--va-success-fg) !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-saldo-atual h4.text-danger {
+  color: var(--va-danger-fg) !important;
+}
+
+/* Recharge Input Group & Buttons */
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .input-group {
+  border-radius: var(--va-radius-control) !important;
+  overflow: hidden !important;
+  border: 1.5px solid var(--va-hairline-strong) !important;
+  background: var(--va-surface-2) !important;
+  margin-bottom: 8px !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .input-group:focus-within {
+  border-color: var(--va-primary) !important;
+  box-shadow: var(--va-focus-ring) !important;
+  background: var(--va-surface-1) !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .input-group-text {
+  background: var(--va-surface-2) !important;
+  color: var(--va-muted) !important;
+  border: none !important;
+  border-right: 1px solid var(--va-hairline) !important;
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  padding: 12px 16px !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .input-group .form-control {
+  background: transparent !important;
+  color: var(--va-ink) !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-family: var(--va-font-sans) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  padding: 12px 16px !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .input-group .form-control::placeholder {
+  color: var(--va-muted) !important;
+  font-weight: 500 !important;
+  opacity: 0.75 !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-recarga .btn {
+  min-height: 44px !important;
+  padding: 0 20px !important;
+  border-radius: 14px !important;
+  font-family: var(--va-font-sans) !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  margin-right: 8px !important;
+  margin-top: 6px !important;
+  transition: transform 0.12s ease, opacity 0.16s ease, background-color 0.16s ease !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-recarga .btn-primary {
+  background: var(--va-primary) !important;
+  border: none !important;
+  color: var(--va-on-primary) !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-recarga .btn-primary:hover:not(:disabled) {
+  background: var(--va-primary-hover) !important;
+  transform: translateY(-1px) !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-recarga .btn-warning {
+  background: var(--va-warn-bg) !important;
+  border: 1px solid color-mix(in srgb, var(--va-warn-fg) 30%, transparent) !important;
+  color: var(--va-warn-fg) !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-recarga .btn:disabled {
+  opacity: 0.48 !important;
+  cursor: not-allowed !important;
+}
+
+/* Recharge History Table */
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-historico-pagamentos table.table {
+  color: var(--va-ink) !important;
+  margin-bottom: 0 !important;
+  border-color: var(--va-hairline) !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-historico-pagamentos table.table thead th {
+  background: transparent !important;
+  color: var(--va-muted) !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  border-bottom: 1px solid var(--va-hairline-strong) !important;
+  padding: 12px 14px !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-historico-pagamentos table.table tbody tr {
+  border-color: var(--va-hairline) !important;
+  transition: background-color 0.14s ease !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-historico-pagamentos table.table tbody tr:hover {
+  background: color-mix(in srgb, var(--va-surface-2) 50%, transparent) !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-historico-pagamentos table.table tbody td {
+  color: var(--va-ink) !important;
+  background: transparent !important;
+  border-color: var(--va-hairline) !important;
+  font-size: 0.88rem !important;
+  font-variant-numeric: tabular-nums !important;
+  padding: 12px 14px !important;
+}
+
+/* Value column bold + Transaction ID column monospace */
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-historico-pagamentos table.table tbody td[data-label="Valor"] {
+  font-weight: 700 !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-historico-pagamentos table.table tbody td[data-label="ID"] {
+  font-family: var(--va-font-mono) !important;
+  font-size: 0.78rem !important;
+  color: var(--va-muted) !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] app-historico-pagamentos table.table tbody td small {
+  color: var(--va-muted) !important;
+}
+
+/* Status Pills (PAGO / CANCELADO / AGUARDANDO) */
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .bg-success-light {
+  background: var(--va-success-bg) !important;
+  color: var(--va-success-fg) !important;
+  border: 1px solid color-mix(in srgb, var(--va-success-fg) 24%, transparent) !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .bg-success-light small {
+  color: var(--va-success-fg) !important;
+  opacity: 0.85 !important;
+  margin-left: 4px !important;
+  font-weight: 500 !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .bg-danger-light {
+  background: var(--va-danger-bg) !important;
+  color: var(--va-danger-fg) !important;
+  border: 1px solid color-mix(in srgb, var(--va-danger-fg) 24%, transparent) !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .bg-danger-light small {
+  color: var(--va-danger-fg) !important;
+  opacity: 0.85 !important;
+  margin-left: 4px !important;
+  font-weight: 500 !important;
+}
+
+:root[data-va-enabled="true"][data-va-mode="ru-tickets"] .bg-warning-light {
+  background: var(--va-warn-bg) !important;
+  color: var(--va-warn-fg) !important;
+  border: 1px solid color-mix(in srgb, var(--va-warn-fg) 24%, transparent) !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+}

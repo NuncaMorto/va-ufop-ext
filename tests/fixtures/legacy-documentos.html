@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentos Digitais Emitidos - UFOP (Fixture)</title>
+  <style>
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; background: #ffffff; }
+    .top-ufop { background: #cccccc; padding: 10px 14px; color: #8b0000; font-size: 20px; font-weight: bold; }
+    .sub-ufop { background: #8c8c8c; color: #ffffff; padding: 4px 14px; display: flex; justify-content: space-between; font-weight: bold; font-size: 12px; }
+    table.legacy-tbl { margin: 30px auto; border-collapse: collapse; }
+    table.legacy-tbl td { padding: 3px 12px; text-align: center; }
+    .btn-sair-old { width: 120px; margin: 22px auto; background: #b85d6f; color: #fff; text-align: center; padding: 4px 10px; font-weight: bold; cursor: pointer; }
+  </style>
+
+  <!-- Extension Assets -->
+  <script src="./preview-seed.js"></script>
+  <script>window.__VA_ASSET_BASE__ = "../../src";</script>
+  <link rel="stylesheet" href="../../src/styles/tokens.css" />
+  <link rel="stylesheet" href="../../src/styles/legacy.css" />
+  <script src="../../src/shared/storage.js"></script>
+  <script src="../../src/content/boot.js"></script>
+</head>
+<body>
+  <div class="top-ufop">Universidade Federal de Ouro Preto</div>
+  <div class="sub-ufop">
+    <span>Documentos Digitais Emitidos</span>
+    <span>Usuário: 00.0.0000 – ESTUDANTE EXEMPLO DA SILVA</span>
+  </div>
+
+  <table class="legacy-tbl">
+    <tr bgcolor="#8b0000" style="color:#ffffff;font-weight:bold;">
+      <td>
+        Minha Ufop
+        <select>
+          <option>ALUNO - 00.0.0000</option>
+        </select>
+      </td>
+      <td>Documento</td>
+      <td>Emissão</td>
+    </tr>
+    <tr>
+      <td>ALUNO - 00.0.0000</td>
+      <td><a href="#doc1">HISTÓRICO ESCOLAR - GRADUAÇÃO</a></td>
+      <td>06/09/2026 11:18</td>
+    </tr>
+    <tr bgcolor="#e0e0e0">
+      <td>ALUNO - 00.0.0000</td>
+      <td><a href="#doc2">HISTÓRICO ESCOLAR - GRADUAÇÃO</a></td>
+      <td>06/09/2026 11:17</td>
+    </tr>
+    <tr>
+      <td>ALUNO - 00.0.0000</td>
+      <td><a href="#doc3">ATESTADO MATRÍCULA - GRADUAÇÃO</a></td>
+      <td>30/08/2026 09:50</td>
+    </tr>
+    <tr bgcolor="#e0e0e0">
+      <td>ALUNO - 00.0.0000</td>
+      <td><a href="#doc4">ATESTADO MATRÍCULA - GRADUAÇÃO</a></td>
+      <td>27/11/2025 20:09</td>
+    </tr>
+    <tr>
+      <td>ALUNO - 00.0.0000</td>
+      <td><a href="#doc5">ATESTADO MATRÍCULA - GRADUAÇÃO</a></td>
+      <td>24/02/2025 16:31</td>
+    </tr>
+  </table>
+
+  <div style="text-align:center;">
+    <button type="button" class="btn-sair-old">Sair</button>
+  </div>
+
+  <script src="../../src/content/legacy-enhancer.js"></script>
+  <script src="../../src/content/index.js"></script>
+</body>
+</html>
