@@ -24,29 +24,70 @@
     backdropEl.setAttribute("aria-modal", "true");
     backdropEl.setAttribute("aria-label", "Busca rápida de aplicações MinhaUFOP");
 
-    backdropEl.innerHTML = `
-      <div class="va-cmd-dialog">
-        <div class="va-cmd-search-bar">
-          <svg class="va-cmd-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input type="text" class="va-cmd-input" placeholder="Buscar aplicação no MinhaUFOP (ex: Moodle, Histórico, RU, Atestado)..." autocomplete="off" spellcheck="false" />
-          <button type="button" class="va-cmd-esc" aria-label="Fechar busca">ESC</button>
-        </div>
-        <ul class="va-cmd-results" role="listbox"></ul>
-        <div class="va-cmd-footer">
-          <span>↑↓ para navegar · Enter para abrir</span>
-          <span>Vida Acadêmica · MinhaUFOP</span>
-        </div>
-      </div>
-    `;
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const dialog = document.createElement("div");
+    dialog.className = "va-cmd-dialog";
+
+    const searchBar = document.createElement("div");
+    searchBar.className = "va-cmd-search-bar";
+
+    const searchIcon = document.createElementNS(SVG_NS, "svg");
+    searchIcon.setAttribute("class", "va-cmd-search-icon");
+    searchIcon.setAttribute("width", "18");
+    searchIcon.setAttribute("height", "18");
+    searchIcon.setAttribute("viewBox", "0 0 24 24");
+    searchIcon.setAttribute("fill", "none");
+    searchIcon.setAttribute("stroke", "currentColor");
+    searchIcon.setAttribute("stroke-width", "2.2");
+    searchIcon.setAttribute("stroke-linecap", "round");
+    searchIcon.setAttribute("stroke-linejoin", "round");
+    searchIcon.setAttribute("aria-hidden", "true");
+
+    const circle = document.createElementNS(SVG_NS, "circle");
+    circle.setAttribute("cx", "11");
+    circle.setAttribute("cy", "11");
+    circle.setAttribute("r", "8");
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", "m21 21-4.3-4.3");
+    searchIcon.appendChild(circle);
+    searchIcon.appendChild(path);
+
+    inputEl = document.createElement("input");
+    inputEl.type = "text";
+    inputEl.className = "va-cmd-input";
+    inputEl.placeholder = "Buscar aplicação no MinhaUFOP (ex: Moodle, Histórico, RU, Atestado)...";
+    inputEl.autocomplete = "off";
+    inputEl.spellcheck = false;
+
+    const escBtn = document.createElement("button");
+    escBtn.type = "button";
+    escBtn.className = "va-cmd-esc";
+    escBtn.setAttribute("aria-label", "Fechar busca");
+    escBtn.textContent = "ESC";
+
+    searchBar.appendChild(searchIcon);
+    searchBar.appendChild(inputEl);
+    searchBar.appendChild(escBtn);
+
+    listEl = document.createElement("ul");
+    listEl.className = "va-cmd-results";
+    listEl.setAttribute("role", "listbox");
+
+    const footer = document.createElement("div");
+    footer.className = "va-cmd-footer";
+    const hintLeft = document.createElement("span");
+    hintLeft.textContent = "↑↓ para navegar · Enter para abrir";
+    const hintRight = document.createElement("span");
+    hintRight.textContent = "Vida Acadêmica · MinhaUFOP";
+    footer.appendChild(hintLeft);
+    footer.appendChild(hintRight);
+
+    dialog.appendChild(searchBar);
+    dialog.appendChild(listEl);
+    dialog.appendChild(footer);
+    backdropEl.appendChild(dialog);
 
     document.body.appendChild(backdropEl);
-
-    inputEl = backdropEl.querySelector(".va-cmd-input");
-    listEl = backdropEl.querySelector(".va-cmd-results");
-    const escBtn = backdropEl.querySelector(".va-cmd-esc");
 
     backdropEl.addEventListener("mousedown", (e) => {
       if (e.target === backdropEl) close();
@@ -129,7 +170,7 @@
       });
     }
 
-    listEl.innerHTML = "";
+    listEl.replaceChildren();
 
     if (currentResults.length === 0) {
       const empty = document.createElement("li");

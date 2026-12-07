@@ -16,7 +16,7 @@
   }
 
   function renderAccentOptions(activeAccent, effectiveTheme) {
-    accentListbox.innerHTML = "";
+    accentListbox.replaceChildren();
     VAStorage.PALETTES.forEach((pal) => {
       const li = document.createElement("li");
       const btn = document.createElement("button");
@@ -27,11 +27,22 @@
       btn.setAttribute("aria-selected", selected ? "true" : "false");
 
       const swatchColor = effectiveTheme === "dark" ? pal.darkSwatch : pal.swatch;
-      btn.innerHTML = `
-        <span class="accent-option-swatch" style="background:${swatchColor}"></span>
-        <span>${pal.label}${pal.id === "RED" ? " (Padrão)" : ""}</span>
-        ${selected ? '<span class="accent-option-check">✓</span>' : ""}
-      `;
+      const swatchSpan = document.createElement("span");
+      swatchSpan.className = "accent-option-swatch";
+      swatchSpan.style.backgroundColor = swatchColor;
+
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = pal.label + (pal.id === "RED" ? " (Padrão)" : "");
+
+      btn.appendChild(swatchSpan);
+      btn.appendChild(labelSpan);
+
+      if (selected) {
+        const checkSpan = document.createElement("span");
+        checkSpan.className = "accent-option-check";
+        checkSpan.textContent = "✓";
+        btn.appendChild(checkSpan);
+      }
 
       btn.addEventListener("click", async () => {
         closeAccentDropdown();

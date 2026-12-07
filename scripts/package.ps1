@@ -57,12 +57,41 @@ $ChromiumJson = $ChromiumManifest | ConvertTo-Json -Depth 10
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 [System.IO.File]::WriteAllText((Join-Path $ChromiumDir "manifest.json"), $ChromiumJson, $Utf8NoBom)
 
-# Build ZIP archives
+# Build ZIP archives using POSIX forward-slash paths (required by AMO & Edge/Chrome validators)
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+function New-PosixZip {
+  param(
+    [string]$SourceDir,
+    [string]$ZipPath
+  )
+  if (Test-Path $ZipPath) {
+    Remove-Item -Path $ZipPath -Force
+  }
+  $resolvedRoot = (Resolve-Path $SourceDir).Path.TrimEnd('\', '/')
+  $archive = [System.IO.Compression.ZipFile]::Open($ZipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+  try {
+    $files = Get-ChildItem -Path $resolvedRoot -Recurse -File
+    foreach ($file in $files) {
+      $relPath = $file.FullName.Substring($resolvedRoot.Length + 1).Replace('\', '/')
+      [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+        $archive,
+        $file.FullName,
+        $relPath,
+        [System.IO.Compression.CompressionLevel]::Optimal
+      ) | Out-Null
+    }
+  } finally {
+    $archive.Dispose()
+  }
+}
+
 $ChromiumZip = Join-Path $DistDir "va-ufop-ext-chromium.zip"
 $FirefoxZip  = Join-Path $DistDir "va-ufop-ext-firefox.zip"
 
-Compress-Archive -Path (Join-Path $ChromiumDir "*") -DestinationPath $ChromiumZip -Force
-Compress-Archive -Path (Join-Path $FirefoxDir "*")  -DestinationPath $FirefoxZip  -Force
+New-PosixZip -SourceDir $ChromiumDir -ZipPath $ChromiumZip
+New-PosixZip -SourceDir $FirefoxDir  -ZipPath $FirefoxZip
 
 Write-Host "==> Build complete!" -ForegroundColor Green
 Write-Host "    Chromium folder : $ChromiumDir"

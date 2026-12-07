@@ -13,10 +13,51 @@
   let observer = null;
   let rafPending = false;
 
-  const SVG_STAR_OUTLINE = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
-  const SVG_STAR_FILLED = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
-  const SVG_MOON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
-  const SVG_SUN = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function createSvgIcon(size, strokeWidth, children, fill = "none", className = "") {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    if (className) svg.setAttribute("class", className);
+    svg.setAttribute("width", String(size));
+    svg.setAttribute("height", String(size));
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", fill);
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", String(strokeWidth));
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    children.forEach(([tag, attrs]) => {
+      const node = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+      svg.appendChild(node);
+    });
+    return svg;
+  }
+
+  function createStarIcon(filled) {
+    return createSvgIcon(
+      15,
+      2,
+      [["polygon", { points: "12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" }]],
+      filled ? "currentColor" : "none"
+    );
+  }
+
+  function createMoonIcon() {
+    return createSvgIcon(16, 2, [["path", { d: "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" }]]);
+  }
+
+  function createSunIcon() {
+    return createSvgIcon(16, 2, [
+      ["circle", { cx: 12, cy: 12, r: 4 }],
+      ["path", { d: "M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" }]
+    ]);
+  }
+
+  function createChevronIcon() {
+    return createSvgIcon(13, 2.3, [["path", { d: "m6 9 6 6 6-6" }]], "none", "va-accent-chevron");
+  }
 
   function isMinhaUfopPage() {
     const path = (location.pathname || "").toLowerCase();
@@ -200,15 +241,27 @@
       if (!picker) {
         picker = document.createElement("div");
         picker.className = "va-accent-picker va-injected";
-        picker.innerHTML = `
-          <button type="button" class="va-accent-trigger" aria-haspopup="listbox" aria-expanded="false">
-            <span class="va-accent-dot" aria-hidden="true"></span>
-            <svg class="va-accent-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="va-accent-menu" role="listbox" aria-label="Paleta de cores" hidden></div>
-        `;
-        const triggerBtn = picker.querySelector(".va-accent-trigger");
-        const menuEl = picker.querySelector(".va-accent-menu");
+
+        const triggerBtn = document.createElement("button");
+        triggerBtn.type = "button";
+        triggerBtn.className = "va-accent-trigger";
+        triggerBtn.setAttribute("aria-haspopup", "listbox");
+        triggerBtn.setAttribute("aria-expanded", "false");
+
+        const dot = document.createElement("span");
+        dot.className = "va-accent-dot";
+        dot.setAttribute("aria-hidden", "true");
+        triggerBtn.appendChild(dot);
+        triggerBtn.appendChild(createChevronIcon());
+
+        const menuEl = document.createElement("div");
+        menuEl.className = "va-accent-menu";
+        menuEl.setAttribute("role", "listbox");
+        menuEl.setAttribute("aria-label", "Paleta de cores");
+        menuEl.hidden = true;
+
+        picker.appendChild(triggerBtn);
+        picker.appendChild(menuEl);
 
         triggerBtn.addEventListener("click", (e) => {
           e.preventDefault();
@@ -230,7 +283,7 @@
       triggerBtn.title = `Cor de destaque: ${activePalette.label}`;
       triggerBtn.setAttribute("aria-label", triggerBtn.title);
 
-      menuEl.innerHTML = "";
+      menuEl.replaceChildren();
       VAStorage.PALETTES.forEach((pal) => {
         const opt = document.createElement("button");
         opt.type = "button";
@@ -240,11 +293,23 @@
         opt.setAttribute("aria-selected", isSelected ? "true" : "false");
 
         const swatchColor = effectiveTheme === "dark" ? pal.darkSwatch : pal.swatch;
-        opt.innerHTML = `
-          <span class="va-accent-option-swatch" style="background:${swatchColor}"></span>
-          <span>${pal.label}</span>
-          ${isSelected ? '<span class="va-accent-option-check">✓</span>' : ""}
-        `;
+        const swatchEl = document.createElement("span");
+        swatchEl.className = "va-accent-option-swatch";
+        swatchEl.style.backgroundColor = swatchColor;
+
+        const labelEl = document.createElement("span");
+        labelEl.textContent = pal.label;
+
+        opt.appendChild(swatchEl);
+        opt.appendChild(labelEl);
+
+        if (isSelected) {
+          const checkEl = document.createElement("span");
+          checkEl.className = "va-accent-option-check";
+          checkEl.textContent = "✓";
+          opt.appendChild(checkEl);
+        }
+
         opt.addEventListener("click", async (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -271,7 +336,7 @@
           headerRight.appendChild(themeBtn);
         }
       }
-      themeBtn.innerHTML = effectiveTheme === "dark" ? SVG_SUN : SVG_MOON;
+      themeBtn.replaceChildren(effectiveTheme === "dark" ? createSunIcon() : createMoonIcon());
       themeBtn.title =
         effectiveTheme === "dark" ? "Mudar para Tema Claro" : "Mudar para Tema Escuro";
       themeBtn.setAttribute("aria-label", themeBtn.title);
@@ -384,7 +449,7 @@
           favBtn.setAttribute("aria-pressed", fav ? "true" : "false");
           favBtn.title = fav ? "Remover do Acesso Rápido" : "Fixar no Acesso Rápido";
           favBtn.setAttribute("aria-label", favBtn.title);
-          favBtn.innerHTML = fav ? SVG_STAR_FILLED : SVG_STAR_OUTLINE;
+          favBtn.replaceChildren(createStarIcon(fav));
         }
       });
     });
@@ -409,19 +474,33 @@
       section = document.createElement("section");
       section.className = "va-favorites-section va-injected";
       section.setAttribute("aria-label", "Aplicações fixadas em Acesso Rápido");
-      section.innerHTML = `
-        <div class="va-favorites-header">
-          <span class="va-favorites-title">${SVG_STAR_FILLED} Acesso Rápido</span>
-          <span class="va-favorites-hint">Seus serviços fixados</span>
-        </div>
-        <div class="va-favorites-grid"></div>
-      `;
+
+      const favHeader = document.createElement("div");
+      favHeader.className = "va-favorites-header";
+
+      const favTitle = document.createElement("span");
+      favTitle.className = "va-favorites-title";
+      favTitle.appendChild(createStarIcon(true));
+      favTitle.appendChild(document.createTextNode(" Acesso Rápido"));
+
+      const favHint = document.createElement("span");
+      favHint.className = "va-favorites-hint";
+      favHint.textContent = "Seus serviços fixados";
+
+      favHeader.appendChild(favTitle);
+      favHeader.appendChild(favHint);
+
+      const favGrid = document.createElement("div");
+      favGrid.className = "va-favorites-grid";
+
+      section.appendChild(favHeader);
+      section.appendChild(favGrid);
       menuRoot.insertBefore(section, menuRoot.firstChild);
     }
 
     section.hidden = false;
     const grid = section.querySelector(".va-favorites-grid");
-    grid.innerHTML = "";
+    grid.replaceChildren();
 
     savedFavs.forEach((fav) => {
       const liveMatch = catalog.find((c) => c.id === fav.id);

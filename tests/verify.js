@@ -83,9 +83,37 @@ const firefoxManifest = JSON.parse(
 
 assert.strictEqual(chromiumManifest.manifest_version, 3);
 assert.strictEqual(chromiumManifest.version, "1.2.0");
+assert.strictEqual(chromiumManifest.homepage_url, "https://github.com/NuncaMorto/va-ufop-ext");
 assert.strictEqual(chromiumManifest.browser_specific_settings, undefined);
+assert.strictEqual(firefoxManifest.homepage_url, "https://github.com/NuncaMorto/va-ufop-ext");
 assert.strictEqual(
   firefoxManifest.browser_specific_settings.gecko.id,
   "minhaufop-theme@vidaacademica.ufop"
 );
+assert.deepStrictEqual(
+  firefoxManifest.browser_specific_settings.gecko.data_collection_permissions,
+  { required: ["none"] }
+);
 console.log("    Both Chromium and Firefox dist packages verified!");
+
+console.log("==> Verifying zero innerHTML assignments across src/**/*.js (AMO compliance)...");
+function walkJs(dir) {
+  let results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results = results.concat(walkJs(full));
+    } else if (entry.name.endsWith(".js")) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+for (const jsFile of walkJs(path.join(__dirname, "..", "src"))) {
+  const code = fs.readFileSync(jsFile, "utf8");
+  assert.ok(
+    !/\.innerHTML\s*=/.test(code),
+    `Unsafe innerHTML assignment found in ${path.relative(path.join(__dirname, ".."), jsFile)}`
+  );
+}
+console.log("    All source JS files are free of innerHTML assignments!");

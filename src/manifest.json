@@ -4,6 +4,7 @@
   "short_name": "VA Web Ext",
   "version": "1.2.0",
   "description": "Redesign moderno com as 9 paletas tonais e Modo Claro/Escuro do Vida Acadêmica para os portais acadêmicos web da UFOP.",
+  "homepage_url": "https://github.com/NuncaMorto/va-ufop-ext",
   "permissions": ["storage"],
   "action": {
     "default_title": "Vida Acadêmica · Extensão Web",
@@ -60,7 +61,10 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "minhaufop-theme@vidaacademica.ufop",
-      "strict_min_version": "128.0"
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   }
 }
